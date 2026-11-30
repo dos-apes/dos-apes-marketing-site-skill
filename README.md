@@ -6,7 +6,7 @@ A reusable skill by Dos Apes for reviewing public websites, improving existing p
 
 Includes **WCAG 2.1 and 2.2 Level AA accessibility checks**, with Level A requirements, criterion-by-criterion coverage, and guidance for automatic and manual testing.
 
-The guidance works with Claude and ChatGPT, for any brand or website. It includes no client profiles, preset brand palettes, product-specific instructions, or required paid services. Supply the context for each project when using it.
+Use the skill with Claude, ChatGPT or Codex. Supply the audience, assets and approved facts for each project. For a visual review, you can request a comparison of two treatments of the same section. For a redesign, use the [brand brief](references/brand-brief.md) to carry approved decisions across pages.
 
 ## Choose your assistant
 
@@ -14,10 +14,11 @@ The guidance works with Claude and ChatGPT, for any brand or website. It include
 | --- | --- |
 | Claude | [Skill ZIP](https://github.com/dos-apes/dos-apes-marketing-site-skill/releases/latest/download/dos-apes-marketing-site-skill.zip), uploaded as a custom skill |
 | Claude Code | Extract the same ZIP into a local skill folder |
+| Codex | Extract the same skill folder into the site's `.agents/skills/` directory |
 | ChatGPT chat | [Self-contained ChatGPT guide](https://github.com/dos-apes/dos-apes-marketing-site-skill/releases/latest/download/dos-apes-marketing-site-guide.txt), attached to the conversation |
 | ChatGPT Project | Add the same guide as a project file and use the [project instructions](https://github.com/dos-apes/dos-apes-marketing-site-skill/releases/latest/download/dos-apes-marketing-site-project-instructions.txt) |
 
-The ZIP includes both editions. The ChatGPT guide is generated from the same workflow and references as the Claude skill, with its supporting material combined into one file. This ChatGPT route uses an attached guide or Project context; it does not depend on a native skill installer or claim to install a plugin.
+The ZIP includes the native skill and the standalone guide. Both use the same review workflow, brand brief and accessibility reference.
 
 Use the release downloads for setup. GitHub's source-code ZIP includes repository maintenance files and is intended for editing the project.
 
@@ -33,6 +34,10 @@ Extract the ZIP and place the entire `dos-apes-marketing-site-skill` folder in e
 - `~/.claude/skills/` for use across your local projects.
 
 The resulting path must end in `dos-apes-marketing-site-skill/SKILL.md`, with `references` beside it. Invoke `/dos-apes-marketing-site-skill` with your request, or let Claude select it for a relevant task. If a same-named skill already exists, compare it before replacing it.
+
+## Install in Codex
+
+Place the extracted folder at `.agents/skills/dos-apes-marketing-site-skill/` inside the project. Check that `SKILL.md` and `references/` are directly inside that folder. Ask Codex to use `$dos-apes-marketing-site-skill` to review a page or work from screenshots. Browser inspection and project edits depend on the tools available in the session. [Codex skills documentation](https://developers.openai.com/codex/skills)
 
 ## Use in ChatGPT
 
@@ -53,6 +58,8 @@ If file upload is unavailable, paste the guide's text into the conversation. The
 Create or open a ChatGPT Project, add the guide as a project file, and paste the instructions above the license notice in `dos-apes-marketing-site-project-instructions.txt` into the project's instructions. Keep related site materials in that Project and start the task there. Replace the guide file when you want to adopt a newer release.
 
 File upload and Project availability depend on the account and workspace. The guide itself does not add tools. Browsing, visual inspection, repository edits, and publishing require suitable capabilities and authorization in the chat you are using. When those are unavailable, it supports review of supplied material, replacement copy, design specifications, and code handoffs, with inspection limits stated.
+
+Eligible workspaces may also expose a native Skills upload. Check workspace settings and validate an uploaded skill with a sample task before sharing it. The standalone guide works independently of that feature. [ChatGPT Skills availability](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
 
 ## Use it
 
@@ -109,10 +116,15 @@ dos-apes-marketing-site-skill/
     project-instructions.txt
   references/
     design-and-content.md
+    brand-brief.md
     review.md
     build.md
     accessibility.md
+  scripts/
+    check_captures.py
 ```
+
+The optional capture check reads local still images and reports their dimensions and whether the pixels vary. It uses Python and an existing Pillow installation. From the extracted skill folder, run `python scripts/check_captures.py "desktop.png" "phone.jpg"`. A status of `single_color` or `fully_transparent` identifies a capture with no readable page content. Multiple-frame files are labeled as unchecked. The standalone ChatGPT guide supports manual inspection when this script is unavailable.
 
 Share the complete ZIP for both editions, or the standalone guide for ChatGPT use. The skill format, generated guide, internal links, portability, and archive integrity have been checked. Installation or execution in a recipient's Claude or ChatGPT account has not been independently verified.
 
@@ -126,7 +138,7 @@ python scripts/package.py
 
 The script validates the skill, regenerates `chatgpt/dos-apes-marketing-site-guide.txt`, and creates three release downloads in `dist/`:
 
-- `dos-apes-marketing-site-skill.zip`: ten files covering both editions, including the accessibility reference, license, and README logo.
+- `dos-apes-marketing-site-skill.zip`: the native skill, references, ChatGPT materials, license, and README logo.
 - `dos-apes-marketing-site-guide.txt`: the self-contained ChatGPT guide.
 - `dos-apes-marketing-site-project-instructions.txt`: short reusable Project instructions.
 
@@ -139,5 +151,11 @@ For corrections or suggestions, [open an issue](https://github.com/dos-apes/dos-
 Copyright (c) 2026 Dos Apes. This project is available under the [MIT License](LICENSE).
 
 You may use, copy, customize, and redistribute your own copies, including commercially. Keep the copyright and license notice with copies or substantial portions of this project. The ZIP contains the license, and the standalone ChatGPT downloads include it as well.
+
+The visual-review guidance, brand brief and interaction recipes in this edition were written for Dos Apes. The research informed the design of these workflows. No third-party skill files, component code, models, photos or fonts were added. The existing project logo remains the only bundled image.
+
+Optional review inputs include reports from [Impeccable](https://github.com/pbakaus/impeccable), rendered captures from [Hallmark](https://github.com/Nutlope/hallmark), and measurements from [Jury](https://github.com/juliobsz/skills). Supply the relevant evidence with your brief if you already use these tools.
+
+When contributing third-party material, identify the exact upstream revision and file, record its license and copyright notice, check embedded assets and dependencies, and include the notices wherever the material ships, including in a standalone guide that reproduces it. For Apache-2.0 material include the license, preserve applicable notices and identify modifications. Keep restricted or uncertain material out of the distribution. A reference project's license covers only material it has rights to license.
 
 This permission does not grant write access to the official Dos Apes repository. Changes there remain controlled by its authorized maintainers. You can suggest improvements through an issue or pull request; suggestions do not automatically change the official version.
