@@ -14,9 +14,11 @@ FILES = (
     "README.md",
     "LICENSE",
     "references/design-and-content.md",
+    "references/brand-brief.md",
     "references/review.md",
     "references/build.md",
     "references/accessibility.md",
+    "scripts/check_captures.py",
     "chatgpt/dos-apes-marketing-site-guide.txt",
     "chatgpt/project-instructions.txt",
 ) + BINARY_FILES
@@ -24,8 +26,13 @@ ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = "https://github.com/dos-apes/dos-apes-marketing-site-skill"
 GUIDE_NAME = "dos-apes-marketing-site-guide.txt"
 PROJECT_INSTRUCTIONS_NAME = "dos-apes-marketing-site-project-instructions.txt"
-GUIDE_SOURCES = ("SKILL.md", "references/design-and-content.md", "references/review.md", "references/build.md", "references/accessibility.md")
+GUIDE_SOURCES = ("SKILL.md", *(path for path in FILES if path.startswith("references/")))
 REFERENCE_URLS = {
+    "https://github.com/pbakaus/impeccable",
+    "https://github.com/Nutlope/hallmark",
+    "https://github.com/juliobsz/skills",
+    "https://developers.openai.com/codex/skills",
+    "https://help.openai.com/en/articles/20001066-skills-in-chatgpt",
     "https://www.w3.org/TR/WCAG21/",
     "https://www.w3.org/TR/WCAG22/",
     "https://www.w3.org/WAI/standards-guidelines/wcag/faq/",
@@ -43,12 +50,8 @@ def require(condition, message):
 
 def build_chatgpt_guide():
     """Combine the shared instructions without leaving missing file references."""
-    headings = {
-        "review.md": "Review or update an existing website",
-        "build.md": "Build a new site or implement updates",
-        "design-and-content.md": "Shared design and content checks",
-        "accessibility.md": "Accessibility review for WCAG 2.1 and 2.2 AA",
-    }
+    headings = {}
+    sources = {}
     sections = []
     source_hash = hashlib.sha256()
     for relative in GUIDE_SOURCES:
@@ -56,6 +59,13 @@ def build_chatgpt_guide():
         require(path.is_file() and not path.is_symlink(), "Missing guide source: " + relative)
         text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
         source_hash.update(relative.encode("utf-8") + b"\0" + text.encode("utf-8"))
+        sources[relative] = text
+        if relative.startswith("references/"):
+            title = text.splitlines()[0]
+            require(title.startswith("# "), "Reference needs a section title: " + relative)
+            headings[path.name] = title[2:].strip()
+
+    for relative, text in sources.items():
         if relative == "SKILL.md":
             text = re.sub(r"\A---\n.*?\n---\n", "", text, count=1, flags=re.S)
             text = text.replace("# Dos Apes Marketing Site Skill", "# Core workflow", 1)

@@ -16,6 +16,8 @@ For updates, retain working content and structure unless the task or evidence ju
 
 ## Establish a coherent visual system
 
+For work spanning multiple pages, carry approved choices forward using the [project brand brief](brand-brief.md). Validate the direction on a second page with different content, such as pricing or contact, and at phone width.
+
 Use [shared checks](design-and-content.md) to define color roles, type hierarchy, spacing, content widths, image treatment, and controls. Reuse approved assets. When no identity is supplied, choose a coherent provisional direction and state the assumptions; do not let an absent brand manual block a first working version.
 
 Let the audience and content determine the composition. Avoid repeating one fashionable layout across unrelated projects. Make opening text and actions available immediately, and use product or subject imagery to clarify rather than decorate.
@@ -31,6 +33,17 @@ Use working destinations for navigation and actions. Implement needed menu, disc
 Connect forms and other integrations only when the relevant functionality and destination are authorized. Verify real success before showing a success message. When a backend is outside scope, label the interaction as a demonstration or provide an honest alternative; do not imply that a message, booking, or payment was processed.
 
 Keep sample data fictional. Do not embed secrets or private data in frontend assets. Preserve required asset and font licenses. Use proper image sizing and responsive assets, and avoid unnecessary script or media weight.
+
+## Build an original interaction
+
+When a reference feature would help the visitor, write a brief from the user’s goal and the observable behavior. Specify inputs, states, output, keyboard and touch operation, and a static fallback. Build from the site's existing components, independently licensed primitives and assets with documented rights. Where redistribution rights are unclear or restricted, leave the source implementation, prompts, visual assets, exports and distinctive presentation out of the work. Document the origin and terms of any material actually incorporated.
+
+| Visitor goal | Original implementation | Check |
+| --- | --- | --- |
+| Understand how an action changes a product screen | Build a step selector from ordinary buttons and the owner's approved screenshots. Show a caption for each state. A short CSS transition is optional. | Keyboard and touch reach every step. Captions and the selected state remain clear with reduced motion. The sequence stays readable without JavaScript. |
+| Examine a physical product from several sides | Start with labeled views of the owner's product. If free rotation answers an additional question, use an owner-supplied or newly commissioned model and a separately licensed viewer. Provide a poster and the same details in text. | Compare the load cost on a phone, exercise the controls from the keyboard, and inspect the static route with 3D rendering unavailable. |
+
+For a longer explainer, sketch the start state, the change and the result before producing media. Keep a still version if it answers the visitor’s question. Use the existing motion and accessibility checks for any moving version.
 
 ## Verify the result
 

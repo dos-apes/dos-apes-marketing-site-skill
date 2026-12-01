@@ -18,6 +18,8 @@ Follow the user's requested deliverable. Do not turn a small wording change into
 
 Use [shared design and content checks](references/design-and-content.md) for every mode, applying only the checks relevant to the task. They are decision criteria, not a mandatory page template.
 
+For a new identity, concept selection or redesign spanning several pages, use the [project brand brief](references/brand-brief.md) to carry decisions across pages. For a visual review, use the comparison and first-impression methods in the review guidance when they help answer the request.
+
 Use [WCAG accessibility checks](references/accessibility.md) for full reviews and new builds, and for relevant criteria in scoped updates. Accessibility-only requests use that workflow without a marketing redesign. Cover WCAG 2.1 and 2.2 Level AA, including Level A, unless the user specifies another target. Report the version, tested scope, evidence, and manual checks still needed; do not convert missing tools or a passing automated scan into a conformance claim.
 
 ## Establish the brief
